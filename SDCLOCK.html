@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>11M CLOCK — Bande 26,000 à 27,895 MHz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{--bg:#07090f;--pan:#0e121e;--pan2:#2b2a24;--pink:#d9a384;--cy:#9fb8d9;--sun:#e3c07b;--tx:#f6f1e7;--mut:#9d978a;--ink:#1a1408;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(900px 420px at 50% -8%,rgba(227,192,123,.16) 0,transparent 65%),radial-gradient(700px 500px at 100% 100%,rgba(70,90,140,.18) 0,transparent 60%),var(--bg);color:var(--tx);font:400 16px/1.5 "Chakra Petch",system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,.big{font-family:Bungee,Impact,sans-serif;font-weight:400;margin:0}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(40px,9vw,84px);line-height:.95;background:linear-gradient(100deg,#f5b942,#ff6b5b 65%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 4px 0 #7fd6ff55)}
+.btn-l{display:inline-block;margin-top:10px;color:var(--ink);background:var(--cy);font-weight:700;text-decoration:none;border-radius:999px;padding:6px 18px}
+.tag{color:var(--mut);max-width:30ch;margin:0}
+.clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
+.card{background:var(--pan);border:2px solid var(--pan2);border-radius:18px;padding:16px}
+.clk .l{color:var(--mut);font-size:14px}
+.clk .big{font-size:clamp(34px,7vw,56px);color:var(--sun);letter-spacing:1px}
+.clk.u .big{color:var(--cy)}
+.dial{margin:0 0 14px;border:3px solid var(--sun);box-shadow:0 0 0 6px var(--pan),0 0 44px #f5b94255;border-radius:22px;padding:18px;background:linear-gradient(160deg,#1c2a66,#0d1437)}
+.fr{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.fr .big{font-size:clamp(40px,10vw,92px);color:var(--cy);text-shadow:0 0 24px #7fd6ff88}
+.fr .u{font-size:22px;color:var(--mut)}
+.chip{display:inline-block;background:var(--pink);color:var(--ink);font-weight:700;border-radius:999px;padding:2px 14px}
+input[type=range]{width:100%;accent-color:var(--pink);height:36px}
+.seg{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:2px 0 8px}
+.seg i{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,input[type=text],input[type=number]{font:inherit;background:var(--bg);color:var(--tx);border:2px solid var(--pan2);border-radius:12px;padding:8px 12px}
+button{background:var(--sun);color:var(--ink);font-weight:700;cursor:pointer;border-color:var(--sun)}
+button.alt{background:transparent;color:var(--cy);border-color:var(--cy)}
+button:hover{filter:brightness(1.12)}
+:is(button,input):focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.grid{grid-template-columns:1.6fr 1fr}}
+.map{width:100%;aspect-ratio:2/1;display:block;border-radius:12px;background:#070b1f}
+h2{font-size:20px;color:var(--sun);margin-bottom:10px}
+.meter{height:26px;border-radius:13px;background:var(--bg);overflow:hidden;border:2px solid var(--pan2)}
+.meter b{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--sun),var(--pink));transition:width .5s}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+.kv span:nth-child(odd){color:var(--mut)}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:8px}
+.chs button{padding:4px 0;font-size:14px;background:var(--bg);color:var(--tx);border-color:var(--pan2)}
+.chs button.on{background:var(--cy);color:var(--ink);border-color:var(--cy)}
+ul{list-style:none;padding:0;margin:10px 0 0;max-height:240px;overflow:auto}
+li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--pan2)}
+li b{color:var(--pink)}
+.note{color:var(--mut);font-size:14px}
+footer{margin-top:26px;text-align:center;color:var(--mut)}
+footer b{color:var(--cy)}
+.tw{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:800px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--pan2)}th{color:var(--mut);font-weight:600}
+td button{background:none;border:0;color:var(--mut)}
+.lg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));align-items:end}
+.lg label{display:block;color:var(--mut);font-size:13px;margin-bottom:3px}
+.lg input,.lg select,textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:2px solid var(--pan2);border-radius:12px;padding:8px 10px}
+.rl{font-family:Bungee,Impact,sans-serif;color:var(--sun)}.rl b{color:var(--cy);font-weight:400}
+.st{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;color:var(--mut)}.st b{color:var(--sun)}
+.warn{border:2px solid var(--pink);border-radius:12px;padding:8px 12px;margin:10px 0}
+/* Thème luxe : noir, or champagne, or rose, platine */
+::selection{background:#e3c07b;color:#07090f}
+body{font-family:'Jost','Helvetica Neue',system-ui,sans-serif;letter-spacing:.01em}
+h1,h2,.big,.rl{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:700}
+header{border-bottom:1px solid rgba(227,192,123,.3);padding-bottom:20px}
+h1{font-size:clamp(54px,11vw,124px);font-weight:500;letter-spacing:.16em;line-height:.9;text-transform:uppercase;background:linear-gradient(180deg,#fbeccb,#d7ae62 55%,#9c7a3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+.tag{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;color:var(--mut);max-width:26ch}
+.btn-l{background:transparent;color:var(--sun);border:1px solid var(--sun);border-radius:2px;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500;padding:9px 22px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),var(--pan);border:1px solid rgba(227,192,123,.28);border-radius:3px;box-shadow:0 24px 50px -28px #000,inset 0 1px 0 rgba(255,255,255,.06)}
+.clk .l{text-transform:uppercase;letter-spacing:.28em;font-size:11px;color:var(--mut)}
+.clk .big{font-size:clamp(40px,7vw,66px);font-weight:500;color:#f1d9a0;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.02em}
+.clk.u .big{color:var(--tx)}
+.dial{text-align:center;padding:30px 22px 22px;border:1px solid var(--sun);border-radius:3px;box-shadow:0 0 0 6px var(--bg),0 0 0 7px rgba(227,192,123,.38),0 40px 90px -40px rgba(227,192,123,.45);background:radial-gradient(800px 260px at 50% 0%,rgba(227,192,123,.16),transparent 70%),linear-gradient(180deg,#131827,#080a12)}
+.fr{justify-content:center}
+.fr .big{font-size:clamp(60px,14vw,140px);font-weight:500;line-height:1;background:linear-gradient(180deg,#fbeccb,#d7ae62 60%,#a98240);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-variant-numeric:lining-nums tabular-nums}
+.fr .u{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:28px;color:var(--mut)}
+.chip{background:transparent;color:var(--sun);border:1px solid var(--sun);border-radius:2px;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500;padding:4px 14px}
+input[type=range]{accent-color:var(--sun)}
+.seg{height:4px;border-radius:0;gap:3px;margin:10px 0}
+h2{font-size:27px;font-weight:500;color:#f1d9a0;letter-spacing:.06em;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(227,192,123,.2)}
+button{background:linear-gradient(180deg,#f1d9a0,#c9a05a);color:var(--ink);border:1px solid transparent;border-radius:2px;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;padding:10px 16px}
+button.alt{background:transparent;color:var(--sun);border-color:rgba(227,192,123,.6)}
+.chs button{background:rgba(0,0,0,.3);color:var(--tx);border-color:rgba(227,192,123,.25);letter-spacing:0;text-transform:none;font-size:14px;font-weight:400;padding:4px 0}
+.chs button.on{background:linear-gradient(180deg,#f1d9a0,#c9a05a);color:var(--ink);border-color:var(--sun);font-weight:600}
+.lg input,.lg select,textarea,input[type=text],input[type=number]{background:rgba(0,0,0,.35);border:1px solid rgba(227,192,123,.28);border-radius:2px;color:var(--tx)}
+.lg input[readonly]{color:var(--sun)}
+:is(button,input,select,textarea):focus-visible{outline:2px solid #f1d9a0;outline-offset:2px}
+.meter{height:6px;border:0;border-radius:0;background:rgba(255,255,255,.08)}
+.meter b{background:linear-gradient(90deg,#9fb8d9,#e3c07b,#d9a384)}
+.map{border-radius:2px;border:1px solid rgba(227,192,123,.25)}
+th{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--mut)}
+th,td{border-bottom:1px solid rgba(227,192,123,.15)}
+li{border-bottom:1px solid rgba(227,192,123,.15)}
+li b{color:var(--sun)}
+.rl{color:#f1d9a0;letter-spacing:.08em}.rl b{color:var(--pink)}
+.warn{border:1px solid var(--pink);border-left-width:4px;border-radius:2px;background:rgba(217,163,132,.08)}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid rgba(227,192,123,.25);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.chs{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));max-height:300px;overflow:auto;padding-right:4px}
+.gh{grid-column:1/-1;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;color:var(--mut);margin-top:8px}
+.lock{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px;margin-top:5px;margin-bottom:0}
+.lg .lock input{width:auto;accent-color:var(--sun)}
+.lg select:disabled{opacity:.7;border-color:var(--sun)}
+#pc{width:100%;height:auto;display:block;margin-top:8px}
+body.locked .wrap{display:none}
+body:not(.locked) #gate{display:none}
+#gate,.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;overflow:auto;background:radial-gradient(900px 420px at 50% -8%,rgba(227,192,123,.18),transparent 65%),var(--bg)}
+#gate{z-index:50}.ov{z-index:40;background:rgba(3,4,8,.88)}.ov[hidden]{display:none}
+.gbox{width:min(440px,100%);margin:auto;padding:30px 26px;text-align:center;border:1px solid var(--sun);border-radius:3px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),var(--pan);box-shadow:0 0 0 6px var(--bg),0 0 0 7px rgba(227,192,123,.38),0 40px 90px -40px rgba(227,192,123,.45)}
+.gk{text-transform:uppercase;letter-spacing:.3em;font-size:11px;color:var(--mut)}
+.gtitle{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(44px,12vw,68px);letter-spacing:.16em;line-height:1;margin:8px 0;background:linear-gradient(180deg,#fbeccb,#d7ae62 55%,#9c7a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gs{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:21px;color:var(--mut);margin:0 0 14px}
+.gbox label{display:block;text-align:left;color:var(--mut);font-size:13px;margin:12px 0 4px}
+.gbox label.lock{display:flex}
+.gbox input[type=text],.gbox input[type=password]{width:100%;font:inherit;background:rgba(0,0,0,.35);border:1px solid rgba(227,192,123,.28);border-radius:2px;color:var(--tx);padding:10px 12px}
+.gbox input[type=checkbox]{width:auto;accent-color:var(--sun)}
+.gerr{color:var(--pink);min-height:1.4em;margin:12px 0 4px;font-size:14px}
+.gbox button{width:100%;margin-top:8px}
+.gbox a{color:var(--sun)}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--sun);font-size:14px;letter-spacing:.06em}
+.who button{padding:7px 12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+ <div class="gbox">
+  <div class="gk">Accès réservé</div>
+  <div class="gtitle" id="gt">11M CLOCK</div>
+  <p class="gs">Sugar Delta DX Radio Group</p>
+  <label for="gc">Indicatif</label>
+  <input id="gc" type="text" placeholder="14SD006" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <label for="gp">Code d’accès</label>
+  <input id="gp" type="password" autocomplete="off">
+  <label class="lock"><input type="checkbox" id="gch"> Choisir mon code personnel</label>
+  <div id="gnw" style="display:none">
+   <label for="gn">Nouveau code (6 caractères minimum)</label><input id="gn" type="password" autocomplete="new-password">
+   <label for="gn2">Confirmer le nouveau code</label><input id="gn2" type="password" autocomplete="new-password">
+  </div>
+  <p class="note" id="gh"></p>
+  <p class="gerr" id="ge" role="alert"></p>
+  <button id="gb">Entrer</button>
+  <p class="note" style="margin-top:16px">Pas encore de code ? Demande-le par e-mail à <a href="mailto:bruno312design@gmail.com?subject=Code%20d%E2%80%99acc%C3%A8s%2011M%20CLOCK" target="_blank" rel="noopener">bruno312design@gmail.com</a>. Application réservée aux membres Sugar Delta : l’indicatif doit contenir « SD ».</p>
+ </div>
+</div>
+<div id="chg" class="ov" hidden role="dialog" aria-modal="true" aria-label="Changer mon code">
+ <div class="gbox">
+  <div class="gk">Mon code</div>
+  <div class="gs">Changer mon code d’accès</div>
+  <label for="co">Code actuel</label><input id="co" type="password" autocomplete="off">
+  <label for="cn">Nouveau code (6 caractères minimum)</label><input id="cn" type="password" autocomplete="new-password">
+  <label for="cn2">Confirmer le nouveau code</label><input id="cn2" type="password" autocomplete="new-password">
+  <p class="gerr" id="ce" role="alert"></p>
+  <button id="cs">Enregistrer</button>
+  <button class="alt" id="cx">Annuler</button>
+ </div>
+</div>
+<div class="wrap">
+<header>
+  <h1>11M<br>CLOCK</h1>
+  <div><p class="tag">Tout le 11 mètres en un écran : 26,000 à 27,895 MHz.</p><a class="btn-l" href="#radiolux">Carnet RADIOLUX</a></div>
+  <div class="who"><span id="who"></span><button class="alt" id="chgb">Changer mon code</button><button class="alt" id="outb">Quitter</button></div>
+</header>
+
+<section class="clocks" aria-label="Horloges">
+  <div class="card clk u"><div class="l">UTC</div><div class="big" id="utc">--:--:--</div><div class="l" id="utcd"></div></div>
+  <div class="card clk"><div class="l">Heure locale</div><div class="big" id="loc">--:--:--</div><div class="l" id="locd"></div></div>
+  <div class="card clk"><div class="l">Soleil</div><div class="big" id="sunel">--°</div><div class="l" id="sunl"></div></div>
+</section>
+
+<section class="dial" aria-label="Fréquence">
+  <div class="fr"><span class="big" id="fv">27,205</span><span class="u">MHz</span><span class="chip" id="fch">Zone médiane</span></div>
+  <div class="note" id="fseg"></div>
+  <label class="note" for="fs">Glisse pour parcourir toute la bande</label>
+  <input id="fs" type="range" min="26000" max="27895" step="5" value="27205">
+  <div class="seg" aria-hidden="true"><i style="flex:965;background:var(--sun)"></i><i style="flex:440;background:var(--pink)"></i><i style="flex:490;background:var(--cy)"></i></div>
+  <div class="row note"><span>26,000</span><span style="flex:1"></span><span>26,965 – 27,405 : zone médiane</span><span style="flex:1"></span><span>27,895</span></div>
+  <div class="chs" id="chs"></div>
+</section>
+
+<div class="grid">
+  <section class="card">
+    <h2>Carte jour / nuit</h2>
+    <canvas class="map" id="map" width="900" height="450" role="img" aria-label="Carte du monde avec la zone de nuit"></canvas>
+    <p class="note">Trait plein bleu : court chemin (SP). Pointillé or rose : long chemin (LP). La ligne dorée est la transition jour/nuit, la plus favorable aux liaisons lointaines.</p>
+  </section>
+
+  <section class="card">
+    <h2>Cap et ouverture</h2>
+    <div class="row">
+      <input type="text" id="me" maxlength="6" value="JN18" size="7" aria-label="Mon locator">
+      <input type="text" id="tg" maxlength="6" value="FN31" size="7" aria-label="Locator du correspondant">
+      <button id="go">Calculer</button>
+    </div>
+    <div class="kv"><span>Distance SP</span><span id="dist">—</span><span>Azimut SP</span><span id="brg">—</span><span>Distance LP</span><span id="distl">—</span><span>Azimut LP</span><span id="brgl">—</span><span>Chez moi</span><span id="dm">—</span><span>Chez lui</span><span id="dt">—</span><span>MUF estimée</span><span id="mufv">—</span><span>Es (E sporadique)</span><span id="esv">—</span></div>
+    <p class="note">SP = court chemin, LP = long chemin.</p>
+    <label class="note" for="sfi">Indice solaire (SFI) : <b id="sfiv">120</b></label>
+    <input id="sfi" type="range" min="60" max="250" value="120">
+    <label class="note" for="kp">Indice K : <b id="kpv">2</b></label>
+    <input id="kp" type="range" min="0" max="9" value="2">
+    <div class="meter" aria-hidden="true"><b id="mt" style="width:0"></b></div>
+    <p><span class="chip" id="verdict">—</span></p>
+    <p class="note">Estimation calculée sur ton appareil à partir de l’heure et de l’indice que tu règles. Ce n’est pas une mesure en direct.</p>
+  </section>
+
+  <section class="card" style="grid-column:1/-1" id="prop">
+    <h2>Propagation 11 m · azimuts SP et LP</h2>
+    <p class="note">Valeurs calculées pour la fréquence du cadran, à partir de l’heure UTC, de l’indice solaire (SFI) et de l’indice K réglés dans « Cap et ouverture ». SP = court chemin, LP = long chemin. C’est une estimation faite sur ton appareil, pas une mesure en direct.</p>
+    <div class="tw"><table><thead><tr><th>Région</th><th>Distance SP</th><th>Azimut SP</th><th>Azimut LP</th><th>MUF</th><th>F2</th><th>Es</th><th>Ouverture</th></tr></thead><tbody id="pt"></tbody></table></div>
+    <h2 style="margin-top:20px">Ouverture sur 24 h (UTC) vers ma liaison</h2>
+    <canvas id="pc" width="960" height="240" role="img" aria-label="Probabilité d’ouverture heure par heure"></canvas>
+    <p class="note" id="pw"></p>
+  </section>
+
+  <section class="card" style="grid-column:1/-1">
+    <h2>Mes spots DX</h2>
+    <div class="row">
+      <input type="text" id="sc" placeholder="14SD123" size="10" maxlength="12">
+      <input type="number" id="sf" placeholder="MHz" step="0.005" min="26" max="27.895" style="width:110px">
+      <input type="text" id="sm" placeholder="Commentaire" size="18" maxlength="40">
+      <button id="sa">Ajouter</button>
+      <button class="alt" id="sh">Partager</button>
+    </div>
+    <p class="note" id="smsg">Seules les fréquences de 26,000 à 27,895 MHz sont acceptées. Les spots restent sur cet appareil.</p>
+    <ul id="sl"></ul>
+  </section>
+</div>
+
+<section class="card" id="radiolux" style="margin-top:14px">
+<h2>Carnet <span class="rl">RADIO<b>LUX</b></span></h2>
+<p class="note">Note tes QSO sur le 11 m, de 26,000 à 27,895 MHz. Tout reste dans ce navigateur, avec export ADIF. <a href="https://claude.ai/artifact/QpSezTjzdGCKKHvtozFwgR" style="color:var(--cy)">Voir la suite RADIOLUX</a></p>
+<div class="lg">
+<div><label for="ls">Mon indicatif (station)</label><input id="ls" placeholder="14SD006" maxlength="14"></div>
+<div><label for="ld">Date (automatique)</label><input id="ld" readonly></div>
+<div><label for="lt">Heure UTC (automatique)</label><input id="lt" readonly></div>
+<div><label for="lc">Indicatif contacté</label><input id="lc" placeholder="14SD123" maxlength="14"></div>
+<div><label for="lp">Prénom de l’opérateur contacté</label><input id="lp" placeholder="Prénom" maxlength="24"></div>
+<div><label for="pas">Pas des fréquences</label><select id="pas"><option value="10">10 kHz</option><option value="5">5 kHz</option></select></div>
+<div><label for="lf">Fréquence (MHz) : saisie libre ou liste</label><input id="lf" type="text" inputmode="decimal" list="lfl" placeholder="Cadran ou saisie : 27,455" autocomplete="off"><datalist id="lfl"></datalist><label class="lock"><input type="checkbox" id="lkf"> Verrouiller</label></div>
+<div><label for="lm">Mode</label><select id="lm"><option>FM</option><option>AM</option><option>USB</option><option>LSB</option><option>CW</option></select><label class="lock"><input type="checkbox" id="lkm"> Verrouiller</label></div>
+<div><label for="lr">Report</label><input id="lr" value="59" maxlength="4"></div>
+<div><label for="ln">Note</label><input id="ln" placeholder="QTH, remarque…"></div>
+<div><button id="la" style="width:100%">Ajouter</button></div>
+</div>
+<p class="note" id="lmsg">La date et l’heure UTC se remplissent toutes seules. Fréquence vide : celle du cadran est utilisée. Saisis-la à la main ou choisis-la dans la liste, puis verrouille la fréquence ou le mode pour les garder d’un contact à l’autre.</p>
+<p class="warn"><b>Pense à sauvegarder.</b> Le carnet n’est conservé que dans ce navigateur. Si tu fermes ou vides le navigateur, changes d’appareil ou utilises la navigation privée, tes contacts peuvent disparaître. Exporte-les en CSV, Excel ou PDF avant de quitter.</p>
+<div class="tw"><table><thead><tr><th>Date</th><th>Heure UTC</th><th>Ma station</th><th>Contacté</th><th>Prénom</th><th>MHz</th><th>Mode</th><th>RST</th><th>Note</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div>
+<div class="st"><span><b id="lcn">0</b> contacts</span><span><b id="lcc">0</b> indicatifs différents</span><span id="lxp" style="display:inline-flex;gap:8px;flex-wrap:wrap"><button id="lcsv">Exporter CSV</button><button id="lxls">Exporter Excel</button><button id="lpdf">Exporter PDF</button></span><button class="alt" id="lex">Exporter ADIF</button><button class="alt" id="lcl">Vider</button></div>
+<p class="note" id="lsv"></p>
+<p class="note" id="lxn" style="display:none">L’export en fichier n’est pas disponible ici : utilise « Exporter ADIF » et copie le texte dans un fichier.</p>
+<textarea id="lad" rows="5" style="display:none;margin-top:10px" readonly aria-label="Export ADIF"></textarea>
+</section>
+
+<footer>Créé par <b>14SD006 Bruno</b> — <a href="mailto:bruno312design@gmail.com" style="color:var(--sun)">bruno312design@gmail.com</a></footer>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},R=Math.PI/180;
+var p2=function(n){return(n<10?"0":"")+n};
+function sun(d){var doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,h=d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600;
+ return{dec:23.44*Math.sin(2*Math.PI*(doy-81)/365),lon:-(h-12)*15}}
+function elev(lat,lon,s){var H=(lon-s.lon)*R;return Math.asin(Math.sin(lat*R)*Math.sin(s.dec*R)+Math.cos(lat*R)*Math.cos(s.dec*R)*Math.cos(H))/R}
+function loc2ll(l){l=(l||"").toUpperCase().trim();if(!/^[A-R]{2}[0-9]{2}([A-X]{2})?$/.test(l))return null;
+ var A=function(i){return l.charCodeAt(i)-65},N=function(i){return +l[i]};
+ var lo=A(0)*20-180+N(2)*2,la=A(1)*10-90+N(3);
+ if(l.length==6){lo+=A(4)/12+1/24;la+=A(5)/24+1/48}else{lo+=1;la+=.5}return{lat:la,lon:lo}}
+function dist(a,b){var d=Math.acos(Math.min(1,Math.max(-1,Math.sin(a.lat*R)*Math.sin(b.lat*R)+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.cos((b.lon-a.lon)*R))));return d*6371}
+function brg(a,b){var dl=(b.lon-a.lon)*R,y=Math.sin(dl)*Math.cos(b.lat*R),x=Math.cos(a.lat*R)*Math.sin(b.lat*R)-Math.sin(a.lat*R)*Math.cos(b.lat*R)*Math.cos(dl);return(Math.atan2(y,x)/R+360)%360}
+var fmt=function(f){return f.toFixed(3).replace(".",",")};
+function dest(a,bd,km){var d=km/6371,b=bd*R,la=a.lat*R,lo=a.lon*R,la2=Math.asin(Math.sin(la)*Math.cos(d)+Math.cos(la)*Math.sin(d)*Math.cos(b)),lo2=lo+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(la),Math.cos(d)-Math.sin(la)*Math.sin(la2));return{lat:la2/R,lon:((lo2/R+540)%360+360)%360-180}}
+/* Propagation 11 m : estimation locale (F2 + E sporadique) */
+function foF2(lat,lon,s,sf){var c=Math.max(0,Math.sin(elev(lat,lon,s)*R)),mx=8.6+.14*(sf-70);return mx*(.25+.75*Math.pow(c,.4))*(1-.35*Math.pow(Math.abs(lat)/90,2))}
+function muf(a,b,s,sf){var d=dist(a,b),n=Math.max(1,Math.ceil(d/4000)),hop=d/n,al=hop/6371/2,ti=6371*Math.sin(al)/(6671-6371*Math.cos(al)),sec=Math.sqrt(1+ti*ti),br=brg(a,b),m=1e9;
+ for(var k=0;k<n;k++){var q=dest(a,br,hop*(k+.5));m=Math.min(m,foF2(q.lat,q.lon,s,sf)*sec)}return m}
+var ESM=[.05,.03,.04,.08,.25,.55,.7,.5,.2,.07,.04,.07];
+function esp(a,b,t){var d=dist(a,b);if(d<700||d>2300)return 0;var q=dest(a,brg(a,b),d/2),lh=((t.getUTCHours()+t.getUTCMinutes()/60+q.lon/15)%24+24)%24,
+ tf=.35+.65*Math.max(Math.exp(-Math.pow((lh-11)/2.5,2)),Math.exp(-Math.pow((lh-19)/2.5,2)));return Math.round(ESM[t.getUTCMonth()]*tf*80)}
+function link(a,b,t){var f=fs.value/1000,sf=+$("sfi").value,kp=+$("kp").value,d=dist(a,b),m=0,f2=0;
+ if(d>=700){m=muf(a,b,sun(t),sf);f2=Math.max(0,Math.min(1,(m-.75*f)/(.45*f)))*(1-.07*Math.max(0,kp-2));f2=Math.round(Math.max(0,f2)*100)}
+ var e=esp(a,b,t);return{d:d,muf:m,f2:f2,es:e,sc:Math.max(f2,e)}}
+var fs=$("fs"),chs=$("chs"),STEP=10;
+try{STEP=+localStorage.getItem("11m-pas")===5?5:10}catch(e){}
+function band(st){var a=[],k;
+ if(st===10){for(k=26005;k<=26955;k+=10)a.push(k);for(k=27415;k<=27895;k+=10)a.push(k)}
+ else{for(k=26000;k<=26960;k+=5)a.push(k);for(k=27410;k<=27895;k+=5)a.push(k)}
+ return a}
+function hd(t){var h=document.createElement("div");h.className="gh";h.textContent=t;chs.appendChild(h)}
+function markCh(){var k=+fs.value;Array.prototype.forEach.call(chs.querySelectorAll("button"),function(b){b.className=(+b.dataset.k===k)?"on":""})}
+function buildCh(){chs.textContent="";
+ band(STEP).forEach(function(k){if(k===26005||k===26000)hd("Bas de bande · 26,000 à 26,960 MHz · pas de "+STEP+" kHz");if(k===27415||k===27410)hd("Haut de bande · 27,410 à 27,895 MHz · pas de "+STEP+" kHz");
+  var b=document.createElement("button");b.textContent=fmt(k/1000);b.dataset.k=k;b.title=fmt(k/1000)+" MHz";b.onclick=function(){fs.value=k;upd();calc()};chs.appendChild(b)});
+ markCh()}
+function upd(){var k=+fs.value,f=k/1000;$("fv").textContent=fmt(f);
+ var z=k<26965?0:k<=27405?1:2;
+ $("fch").textContent=["Bas de bande","Zone médiane","Haut de bande"][z];
+ $("fseg").textContent=["Bas de bande : 26,000 à 26,960 MHz","Zone médiane : 26,965 à 27,405 MHz","Haut de bande : 27,410 à 27,895 MHz"][z];
+ markCh();
+ try{localStorage.setItem("11m-f",fs.value)}catch(e){}}
+buildCh();
+try{var sv=localStorage.getItem("11m-f");if(sv)fs.value=sv}catch(e){}
+fs.oninput=upd;upd();
+
+/* Carte */
+var cv=$("map"),cx=cv.getContext("2d"),W=cv.width,H=cv.height;
+var LAND=[[[-168,66],[-140,70],[-95,72],[-80,63],[-62,58],[-55,48],[-70,42],[-80,32],[-97,26],[-82,9],[-105,20],[-118,32],[-125,48],[-150,60]],
+[[-80,9],[-60,10],[-35,-6],[-40,-22],[-58,-38],[-68,-55],[-75,-45],[-71,-18],[-81,-5]],
+[[-10,36],[-9,43],[0,50],[10,58],[28,71],[70,73],[110,77],[170,70],[160,58],[140,45],[122,30],[110,18],[100,8],[78,8],[60,25],[45,12],[35,30],[28,38],[10,40]],
+[[-17,21],[-6,36],[10,37],[32,31],[43,12],[51,11],[40,-15],[33,-27],[19,-35],[12,-17],[9,4],[-8,5]],
+[[114,-22],[131,-12],[142,-11],[153,-26],[147,-38],[130,-32],[115,-34]],
+[[-55,60],[-20,70],[-30,83],[-60,80],[-70,77]]];
+var X=function(lo){return(lo+180)/360*W},Y=function(la){return(90-la)/180*H};
+function gcLine(a,bd,km,col,dash){cx.strokeStyle=col;cx.setLineDash(dash);cx.lineWidth=2.5;cx.beginPath();var pl=null,i,q;
+ for(i=0;i<=140;i++){q=dest(a,bd,km*i/140);var x=X(q.lon),y=Y(q.lat);if(pl===null||Math.abs(q.lon-pl)>180)cx.moveTo(x,y);else cx.lineTo(x,y);pl=q.lon}cx.stroke()}
+function drawPaths(a,b){var d=dist(a,b),br=brg(a,b);gcLine(a,br,d,"#9fb8d9",[]);gcLine(a,(br+180)%360,40030-d,"#d9a384",[9,7])}
+function draw(){var s=sun(new Date());cx.clearRect(0,0,W,H);
+ cx.fillStyle="#05070d";cx.fillRect(0,0,W,H);
+ cx.strokeStyle="rgba(227,192,123,.14)";cx.lineWidth=1;
+ for(var lo=-180;lo<=180;lo+=30){cx.beginPath();cx.moveTo(X(lo),0);cx.lineTo(X(lo),H);cx.stroke()}
+ for(var la=-60;la<=60;la+=30){cx.beginPath();cx.moveTo(0,Y(la));cx.lineTo(W,Y(la));cx.stroke()}
+ cx.fillStyle="#1d2436";LAND.forEach(function(p){cx.beginPath();p.forEach(function(q,i){i?cx.lineTo(X(q[0]),Y(q[1])):cx.moveTo(X(q[0]),Y(q[1]))});cx.closePath();cx.fill()});
+ var t=Math.tan(s.dec*R)||1e-6;cx.beginPath();
+ for(var lo=-180;lo<=180;lo+=2){var la=Math.atan(-Math.cos((lo-s.lon)*R)/t)/R;lo==-180?cx.moveTo(X(lo),Y(la)):cx.lineTo(X(lo),Y(la))}
+ cx.lineTo(W,s.dec>=0?H:0);cx.lineTo(0,s.dec>=0?H:0);cx.closePath();cx.fillStyle="rgba(2,3,8,.68)";cx.fill();
+ cx.strokeStyle="#f1d9a0";cx.lineWidth=2;cx.beginPath();
+ for(var lo=-180;lo<=180;lo+=2){var la=Math.atan(-Math.cos((lo-s.lon)*R)/t)/R;lo==-180?cx.moveTo(X(lo),Y(la)):cx.lineTo(X(lo),Y(la))}cx.stroke();
+ var sl=s.lon;while(sl<-180)sl+=360;
+ cx.fillStyle="#f1d9a0";cx.beginPath();cx.arc(X(sl),Y(s.dec),12,0,7);cx.fill();
+ var a=loc2ll($("me").value),b=loc2ll($("tg").value);
+ if(a&&b){cx.strokeStyle="#9fb8d9";cx.setLineDash([8,6]);cx.lineWidth=2;drawPaths(a,b);cx.setLineDash([]);
+  [[a,"#d9a384"],[b,"#9fb8d9"]].forEach(function(m){cx.fillStyle=m[1];cx.beginPath();cx.arc(X(m[0].lon),Y(m[0].lat),8,0,7);cx.fill();cx.strokeStyle="#fff";cx.lineWidth=2;cx.stroke()})}}
+
+/* Calculs */
+function calc(){var a=loc2ll($("me").value),b=loc2ll($("tg").value),now=new Date(),s=sun(now);
+ if(!a||!b){$("verdict").textContent="Locator invalide (ex. JN18 ou JN18bu)";return}
+ var d=dist(a,b),br=brg(a,b),ea=elev(a.lat,a.lon,s),eb=elev(b.lat,b.lon,s);
+ $("dist").textContent=Math.round(d).toLocaleString("fr-FR")+" km";$("brg").textContent=Math.round(br)+"°";
+ $("distl").textContent=Math.round(40030-d).toLocaleString("fr-FR")+" km";$("brgl").textContent=Math.round((br+180)%360)+"°";
+ var st=function(e){return e>0?"jour":e>-6?"crépuscule":"nuit"};
+ $("dm").textContent=st(ea)+" ("+Math.round(ea)+"°)";$("dt").textContent=st(eb)+" ("+Math.round(eb)+"°)";
+ var r=link(a,b,now);
+ $("mufv").textContent=r.d<700?"liaison locale":r.muf.toFixed(1).replace(".",",")+" MHz";
+ $("esv").textContent=r.es+" %";
+ $("mt").style.width=r.sc+"%";
+ $("verdict").textContent=r.d<700&&!r.es?"Liaison locale (onde de sol)":r.sc>66?"Ouverture probable":r.sc>33?"Ouverture possible":"Bande plutôt fermée";
+ renderProp(a,b,now);draw()}
+var REG=[["Europe",50,10],["Afrique du Nord",30,5],["Afrique australe",-26,25],["Amérique du Nord",40,-95],["Amérique du Sud",-15,-58],["Asie",35,105],["Océanie",-30,145]];
+function renderProp(a,b,now){var tb=$("pt");tb.textContent="";
+ REG.forEach(function(g){var q={lat:g[1],lon:g[2]},d=dist(a,q),tr=document.createElement("tr");
+  function td(t){var c=document.createElement("td");c.textContent=t;tr.appendChild(c);return c}
+  td(g[0]);
+  if(d<400){for(var i=0;i<6;i++)td("—");td("Local");tb.appendChild(tr);return}
+  var br=brg(a,q),r=link(a,q,now);
+  td(Math.round(d).toLocaleString("fr-FR")+" km");td(Math.round(br)+"°");td(Math.round((br+180)%360)+"°");
+  td(r.d<700?"—":r.muf.toFixed(1).replace(".",",")+" MHz");td(r.f2+" %");td(r.es+" %");
+  var c=td(r.sc+" %");c.style.fontWeight="600";c.style.color=r.sc>66?"var(--sun)":r.sc>33?"var(--tx)":"var(--mut)";
+  tb.appendChild(tr)});
+ chart(a,b,now)}
+function chart(a,b,now){var c=$("pc"),x=c.getContext("2d"),w=c.width,h=c.height,L=36,B=30,bw=(w-L)/24,v=[],H,i;
+ for(H=0;H<24;H++)v.push(link(a,b,new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),H,30))).sc);
+ x.clearRect(0,0,w,h);x.font="13px Jost,Helvetica,Arial,sans-serif";x.textBaseline="middle";
+ [0,50,100].forEach(function(g){var y=h-B-(h-B-12)*g/100;x.strokeStyle="rgba(227,192,123,.2)";x.beginPath();x.moveTo(L,y);x.lineTo(w,y);x.stroke();x.fillStyle="#9d978a";x.textAlign="right";x.fillText(g+"%",L-6,y)});
+ for(H=0;H<24;H++){var bh=(h-B-12)*v[H]/100,bx=L+H*bw+3;
+  x.fillStyle="rgba(227,192,123,"+(.15+.85*v[H]/100)+")";x.fillRect(bx,h-B-bh,bw-6,Math.max(bh,2));
+  if(H===now.getUTCHours()){x.strokeStyle="#f1d9a0";x.lineWidth=2;x.strokeRect(bx-2,10,bw-2,h-B-8);x.lineWidth=1}
+  x.fillStyle=H===now.getUTCHours()?"#f1d9a0":"#9d978a";x.textAlign="center";if(H%2===0)x.fillText(p2(H)+"h",bx+(bw-6)/2,h-10)}
+ var win=[],st=-1;for(H=0;H<=24;H++){var on=H<24&&v[H]>=50;if(on&&st<0)st=H;if(!on&&st>=0){win.push(p2(st)+"h–"+p2(H)+"h");st=-1}}
+ $("pw").textContent=win.length?"Ouvertures probables vers ce locator (UTC) : "+win.join(", ")+". Le cadre doré marque l’heure actuelle.":"Aucune ouverture probable aujourd’hui avec ces réglages. Le cadre doré marque l’heure actuelle."}
+$("go").onclick=calc;$("sfi").oninput=function(){$("sfiv").textContent=this.value;calc()};
+fs.addEventListener("input",calc);
+["me","tg"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key=="Enter")calc()})});
+
+/* Horloges */
+var J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function tick(){var d=new Date();
+ $("utc").textContent=p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())+":"+p2(d.getUTCSeconds());
+ $("utcd").textContent=J[d.getUTCDay()]+" "+p2(d.getUTCDate())+"/"+p2(d.getUTCMonth()+1)+"/"+d.getUTCFullYear();
+ $("loc").textContent=p2(d.getHours())+":"+p2(d.getMinutes())+":"+p2(d.getSeconds());
+ $("locd").textContent=J[d.getDay()]+" "+p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear();
+ var a=loc2ll($("me").value);if(a){var e=elev(a.lat,a.lon,sun(d));$("sunel").textContent=Math.round(e)+"°";$("sunl").textContent=e>0?"Soleil levé chez moi":e>-6?"Crépuscule chez moi":"Nuit chez moi"}}
+setInterval(tick,1000);setInterval(calc,60000);
+
+/* Spots */
+var spots=[];try{spots=JSON.parse(localStorage.getItem("11m-s")||"[]")}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rs(){var u=$("sl");u.innerHTML=spots.length?"":"<li class=note>Aucun spot. Ajoute le premier ci-dessus.</li>";
+ spots.forEach(function(s){var li=document.createElement("li");li.innerHTML="<span><b>"+esc(s.c)+"</b> "+esc(s.m||"")+"</span><span>"+fmt(s.f)+" · "+esc(s.t)+" UTC</span>";
+  li.style.cursor="pointer";li.onclick=function(){fs.value=Math.round(s.f*1000);upd();calc()};u.appendChild(li)})}
+$("sa").onclick=function(){var c=$("sc").value.trim().toUpperCase(),f=parseFloat($("sf").value),m=$("sm").value.trim();
+ if(!c){$("smsg").textContent="Saisis un indicatif.";return}
+ if(!(f>=26&&f<=27.895)){$("smsg").textContent="Fréquence hors bande : choisis entre 26,000 et 27,895 MHz.";return}
+ var d=new Date();spots.unshift({c:c,f:f,m:m,t:p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())});spots=spots.slice(0,30);
+ try{localStorage.setItem("11m-s",JSON.stringify(spots))}catch(e){}
+ $("sc").value=$("sf").value=$("sm").value="";$("smsg").textContent="Spot ajouté. Touche une ligne pour régler la fréquence.";rs()};
+$("sh").onclick=function(){var t="Je suis sur le 11 m à "+fmt(fs.value/1000)+" MHz — 11M CLOCK, de 26,000 à 27,895 MHz.";
+ if(navigator.share){navigator.share({title:"11M CLOCK",text:t,url:location.href}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(t+" "+location.href).then(function(){$("smsg").textContent="Message copié, colle-le où tu veux."},function(){})}};
+var LG=[],ME="",LOGK="11m-log";
+function lsave(){try{localStorage.setItem(LOGK,JSON.stringify(LG))}catch(e){}}
+function lr(){var tb=$("ltb");tb.textContent="";
+ LG.slice().reverse().forEach(function(q,ri){var i=LG.length-1-ri,tr=document.createElement("tr");
+  [q.t.split(" ")[0],q.t.split(" ")[1],q.s||"",q.c,q.p||"",fmt(+q.f),q.m,q.r,q.n].forEach(function(v){var td=document.createElement("td");td.textContent=v||"";tr.appendChild(td)});
+  var td=document.createElement("td"),b=document.createElement("button");b.textContent="✕";b.setAttribute("aria-label","Supprimer");
+  b.onclick=function(){LG.splice(i,1);lsave();lr()};td.appendChild(b);tr.appendChild(td);tb.appendChild(tr)});
+ $("lcn").textContent=LG.length;lstat();var u={};LG.forEach(function(q){u[q.c]=1});$("lcc").textContent=Object.keys(u).length}
+$("la").onclick=function(){var c=$("lc").value.trim().toUpperCase().replace(/[^A-Z0-9\/-]/g,""),s=$("ls").value.trim().toUpperCase().replace(/[^A-Z0-9\/-]/g,"");if(!s){$("lmsg").textContent="Saisis d’abord l’indicatif de ta station.";$("ls").focus();return}if(!c){$("lc").focus();return}try{localStorage.setItem("11m-me",s)}catch(e){}
+ var raw=$("lf").value.trim(),f=raw===""?fs.value/1000:pf(raw);
+ if(!(f>=26&&f<=27.895)){$("lmsg").textContent="Fréquence hors bande : choisis entre 26,000 et 27,895 MHz.";return}
+ var d=new Date();LG.push({t:d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate())+" "+p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())+":"+p2(d.getUTCSeconds()),c:c,s:s,p:$("lp").value.trim(),f:f,m:$("lm").value,r:$("lr").value,n:$("ln").value.trim()});
+ lsave();lr();$("lc").value=$("ln").value=$("lp").value="";if(!$("lkf").checked)$("lf").value="";if(!$("lkm").checked)$("lm").value="FM";savelk();$("lmsg").textContent="Contact ajouté.";$("lc").focus()};
+$("lc").addEventListener("keydown",function(e){if(e.key==="Enter")$("la").onclick()});
+function fld(k,v){v=String(v||"");return v?"<"+k+":"+v.length+">"+v:""}
+$("lex").onclick=function(){var o="11M CLOCK ADIF export\n<ADIF_VER:5>3.1.4<EOH>\n";
+ LG.forEach(function(q){var dt=q.t.split(" ");o+=fld("STATION_CALLSIGN",q.s)+fld("OPERATOR",q.s)+fld("CALL",q.c)+fld("NAME",q.p)+fld("QSO_DATE",dt[0].replace(/-/g,""))+fld("TIME_ON",dt[1].replace(/:/g,""))+fld("BAND","11M")+fld("FREQ",q.f)+fld("MODE",q.m)+fld("RST_SENT",q.r)+fld("COMMENT",q.n)+"<EOR>\n"});
+ var a=$("lad");a.value=o;a.style.display="block";a.select()};
+$("lcl").onclick=function(){if(LG.length&&confirm("Vider tout le carnet ? Exporte-le d’abord pour ne rien perdre.")){LG=[];lsave();lr();$("lad").style.display="none"}};
+function lclk(){var d=new Date();$("ld").value=d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate());$("lt").value=p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())+":"+p2(d.getUTCSeconds())}
+try{$("ls").value=localStorage.getItem("11m-me")||""}catch(e){}
+/* Export du carnet */
+var DL=null;
+try{if(window.claude&&claude.use){claude.use("downloads").then(function(d){DL=d;if(!d){$("lxp").style.display="none";$("lxn").style.display="block"}},function(){$("lxp").style.display="none";$("lxn").style.display="block"})}}catch(e){}
+var HD=["Date","Heure UTC","Ma station","Contacté","Prénom","MHz","Mode","RST","Note"];
+function rows(){return LG.map(function(q){var t=q.t.split(" ");return[t[0],t[1],q.s||"",q.c,q.p||"",+q.f,q.m,q.r||"",q.n||""]})}
+function stamp(){var d=new Date();return d.getUTCFullYear()+p2(d.getUTCMonth()+1)+p2(d.getUTCDate())+"-"+p2(d.getUTCHours())+p2(d.getUTCMinutes())}
+function expd(){try{return JSON.parse(localStorage.getItem(LOGK+"-exp")||"null")}catch(x){return null}}
+function unsaved(){if(!LG.length)return false;var e=expd();return !e||e.n!==LG.length}
+function mark(){try{localStorage.setItem(LOGK+"-exp",JSON.stringify({t:stamp(),n:LG.length}))}catch(e){}lstat()}
+function lstat(){var el=$("lsv");if(!el)return;
+ if(!LG.length){el.textContent="Aucun contact à sauvegarder.";el.style.color="";return}
+ var u=unsaved(),e=expd();
+ el.textContent=u?"Contacts non sauvegardés : exporte le carnet avant de quitter.":"Carnet exporté le "+e.t.replace("-"," à ")+" (UTC).";
+ el.style.color=u?"var(--pink)":"var(--cy)"}
+window.addEventListener("beforeunload",function(e){if(unsaved()){e.preventDefault();e.returnValue=""}});
+function go(name,data,label){if(!DL)return;
+ if(!LG.length){$("lmsg").textContent="Le carnet est vide, rien à exporter.";return}
+ DL.save({filename:name,data:data}).then(function(){mark();$("lmsg").textContent="Fichier "+label+" enregistré.";},function(e){var c=e&&e.code;$("lmsg").textContent=c==="declined"?"Export annulé : le carnet n’est pas sauvegardé.":"Export impossible ("+(c||"erreur")+").";})}
+
+function csv(){var q=function(v){v=String(v==null?"":v);return/[";\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ var l=[HD].concat(rows().map(function(r){r[5]=String(r[5]).replace(".",",");return r}));
+ return"\uFEFF"+l.map(function(r){return r.map(q).join(";")}).join("\r\n")+"\r\n"}
+
+var CT=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc(u){var c=-1;for(var i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0}
+function zip(files){var E=new TextEncoder(),parts=[],cd=[],off=0;
+ files.forEach(function(f){var nm=E.encode(f[0]),d=E.encode(f[1]),c=crc(d);
+  var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(h.buffer),nm,d);
+  var g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint16(8,0x0800,true);g.setUint16(14,0x21,true);g.setUint32(16,c,true);g.setUint32(20,d.length,true);g.setUint32(24,d.length,true);g.setUint16(28,nm.length,true);g.setUint32(42,off,true);
+  cd.push(new Uint8Array(g.buffer),nm);off+=30+nm.length+d.length});
+ var cs=0;cd.forEach(function(x){cs+=x.length});
+ var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:"application/zip"})}
+function xe(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function xlsx(){var all=[HD].concat(rows()),sd="";
+ all.forEach(function(r,ri){sd+='<row r="'+(ri+1)+'">';r.forEach(function(v,ci){var ref=String.fromCharCode(65+ci)+(ri+1);
+  sd+=(typeof v==="number"&&isFinite(v))?'<c r="'+ref+'"><v>'+v+'</v></c>':'<c r="'+ref+'" t="inlineStr"><is><t>'+xe(v)+'</t></is></c>'});sd+="</row>"});
+ var H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+ return zip([
+ ["[Content_Types].xml",H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
+ ["_rels/.rels",H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ["xl/workbook.xml",H+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="'+R+'"><sheets><sheet name="Carnet 11M" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+ ["xl/_rels/workbook.xml.rels",H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
+ ["xl/worksheets/sheet1.xml",H+'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="8" width="15" customWidth="1"/><col min="9" max="9" width="40" customWidth="1"/></cols><sheetData>'+sd+'</sheetData></worksheet>']])}
+
+function pdf(){var L=function(s){return String(s==null?"":s).replace(/[\\()]/g,"\\$&").replace(/[^\x20-\xFF]/g,"?")};
+ var rs=rows(),per=32,np=Math.max(1,Math.ceil(rs.length/per)),X=[36,96,142,214,282,350,398,440,486],N=4+2*np,out="%PDF-1.4\n",off=[];
+ function add(n,b){off[n]=out.length;out+=n+" 0 obj\n"+b+"\nendobj\n"}
+ var d=new Date(),sub="Exporté le "+p2(d.getUTCDate())+"/"+p2(d.getUTCMonth()+1)+"/"+d.getUTCFullYear()+" à "+p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())+" UTC - "+rs.length+" contact(s)";
+ var kids=[];for(var i=0;i<np;i++)kids.push((5+2*i)+" 0 R");
+ add(1,"<< /Type /Catalog /Pages 2 0 R >>");
+ add(2,"<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+np+" >>");
+ add(3,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+ add(4,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+ for(var p=0;p<np;p++){
+  var s="BT /F2 15 Tf 36 558 Td ("+L("11M CLOCK - Carnet de trafic, bande 11 m (26,000 à 27,895 MHz)")+") Tj ET\nBT /F1 9 Tf 36 542 Td ("+L(sub)+") Tj ET\n";
+  HD.forEach(function(h,c){s+="BT /F2 9 Tf "+X[c]+" 518 Td ("+L(h)+") Tj ET\n"});
+  s+="0.6 w 36 512 m 806 512 l S\n";
+  rs.slice(p*per,(p+1)*per).forEach(function(r,j){var y=498-14*j;
+   r.forEach(function(v,c){var t=c===5?String(v).replace(".",","):String(v);if(c===8)t=t.slice(0,62);if(c>=2&&c<=4)t=t.slice(0,14);
+    s+="BT /F1 9 Tf "+X[c]+" "+y+" Td ("+L(t)+") Tj ET\n"})});
+  s+="BT /F1 8 Tf 36 24 Td ("+L("Page "+(p+1)+" / "+np+" - créé par 14SD006 Bruno")+") Tj ET\n";
+  add(5+2*p,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+(6+2*p)+" 0 R >>");
+  add(6+2*p,"<< /Length "+s.length+" >>\nstream\n"+s+"\nendstream")}
+ var x=out.length,z=function(n){return("0000000000"+n).slice(-10)};
+ out+="xref\n0 "+(N+1)+"\n0000000000 65535 f \n";for(var n=1;n<=N;n++)out+=z(off[n])+" 00000 n \n";
+ out+="trailer\n<< /Size "+(N+1)+" /Root 1 0 R >>\nstartxref\n"+x+"\n%%EOF";
+ var u=new Uint8Array(out.length);for(var k=0;k<out.length;k++)u[k]=out.charCodeAt(k)&255;return u}
+
+$("lcsv").onclick=function(){go("carnet-11m-"+ME+"-"+stamp()+".csv",csv(),"CSV")};
+$("lxls").onclick=function(){go("carnet-11m-"+ME+"-"+stamp()+".xlsx",xlsx(),"Excel")};
+$("lpdf").onclick=function(){go("carnet-11m-"+ME+"-"+stamp()+".pdf",pdf(),"PDF")};
+var LK={f:0,fv:"",m:0,mv:"FM"};try{LK=Object.assign(LK,JSON.parse(localStorage.getItem("11m-lk")||"{}"))}catch(e){}
+function savelk(){LK={f:$("lkf").checked?1:0,fv:$("lf").value,m:$("lkm").checked?1:0,mv:$("lm").value};try{localStorage.setItem("11m-lk",JSON.stringify(LK))}catch(e){}}
+function pf(v){v=String(v==null?"":v).trim().replace(",",".");if(v==="")return NaN;var n=parseFloat(v);if(!isFinite(n))return NaN;return n>1000?n/1000:n}
+function buildFreq(){var dl=$("lfl");dl.textContent="";band(STEP).forEach(function(k){var o=document.createElement("option");o.value=fmt(k/1000);dl.appendChild(o)})}
+function normF(){var v=$("lf").value.trim();if(v==="")return true;var n=pf(v);
+ if(!(n>=26&&n<=27.895)){$("lmsg").textContent="Fréquence hors bande : saisis une valeur entre 26,000 et 27,895 MHz.";return false}
+ $("lf").value=fmt(Math.round(n*1000)/1000);return true}
+$("pas").value=STEP;buildFreq();
+if(LK.f){$("lf").value=LK.fv;$("lkf").checked=true;$("lf").disabled=true}
+if(LK.m){$("lm").value=LK.mv;$("lkm").checked=true;$("lm").disabled=true}
+$("pas").onchange=function(){STEP=+this.value===5?5:10;try{localStorage.setItem("11m-pas",STEP)}catch(e){}buildCh();buildFreq()};
+$("lf").onchange=function(){if(normF()){var n=pf(this.value);if(n>=26){fs.value=Math.round(n*200)*5;upd();calc()}}savelk()};
+$("lkf").onchange=function(){if(this.checked&&!normF()){this.checked=false;return}$("lf").disabled=this.checked;savelk()};
+$("lkm").onchange=function(){$("lm").disabled=this.checked;savelk()};
+$("lm").onchange=savelk;
+$("kp").oninput=function(){$("kpv").textContent=this.value;calc()};
+lclk();setInterval(lclk,1000);lr();rs();tick();calc();
+function hh(t){t="11m|sd|"+t;var h1=0xdeadbeef,h2=0x41c6ce57,i,c;for(i=0;i<t.length;i++){c=t.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(h2>>>0).toString(16)+(h1>>>0).toString(16)}
+var DEF="6698e2585e629215";
+function codes(){try{return JSON.parse(localStorage.getItem("11m-codes")||"{}")||{}}catch(e){return{}}}
+function setCode(c,code){var m=codes();m[c]=hh(code);try{localStorage.setItem("11m-codes",JSON.stringify(m))}catch(e){}}
+function nc(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9\/-]/g,"")}
+function okCall(c){return/^[A-Z0-9\/-]{4,14}$/.test(c)&&c.indexOf("SD")>=0}
+var fails=0,until=0;
+function enter(c){ME=c;LOGK="11m-log:"+c;var raw=null;
+ try{raw=localStorage.getItem(LOGK);if(raw===null){var leg=localStorage.getItem("11m-log");if(leg!==null){raw=leg;localStorage.setItem(LOGK,leg);localStorage.removeItem("11m-log")}}}catch(e){}
+ try{LG=JSON.parse(raw||"[]")||[]}catch(e){LG=[]}
+ $("ls").value=c;$("ls").readOnly=true;$("who").textContent="Opérateur "+c;
+ document.body.classList.remove("locked");lr();calc();draw()}
+$("gch").onchange=function(){$("gnw").style.display=this.checked?"block":"none"};
+$("gc").oninput=function(){var c=nc(this.value);$("gh").textContent=okCall(c)&&!codes()[c]?"Premier accès sur cet appareil : le code reçu par e-mail fonctionne, et tu peux choisir ton code personnel.":""};
+$("gb").onclick=function(){var e=$("ge"),c=nc($("gc").value),p=$("gp").value;e.textContent="";
+ if(Date.now()<until){e.textContent="Trop d’essais : patiente quelques secondes.";return}
+ if(!okCall(c)){e.textContent="Accès réservé aux membres Sugar Delta : l’indicatif doit contenir « SD » (ex. 14SD006).";return}
+ var m=codes();
+ if(hh(p)!==(m[c]||DEF)){fails++;if(fails>=5){until=Date.now()+30000;fails=0}e.textContent=m[c]?"Code personnel incorrect.":"Code incorrect. Demande le code par e-mail à bruno312design@gmail.com.";return}
+ fails=0;
+ if($("gch").checked){var n=$("gn").value;if(n.length<6){e.textContent="Le nouveau code doit faire au moins 6 caractères.";return}if(n!==$("gn2").value){e.textContent="Les deux nouveaux codes sont différents.";return}setCode(c,n)}
+ $("gp").value=$("gn").value=$("gn2").value="";$("gch").checked=false;$("gnw").style.display="none";enter(c)};
+["gc","gp","gn","gn2"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key==="Enter")$("gb").onclick()})});
+$("chgb").onclick=function(){$("ce").textContent="";$("chg").hidden=false;$("co").focus()};
+$("cx").onclick=function(){$("chg").hidden=true};
+$("cs").onclick=function(){var e=$("ce"),m=codes();
+ if(hh($("co").value)!==(m[ME]||DEF)){e.textContent="Code actuel incorrect.";return}
+ var n=$("cn").value;if(n.length<6){e.textContent="Le nouveau code doit faire au moins 6 caractères.";return}
+ if(n!==$("cn2").value){e.textContent="Les deux nouveaux codes sont différents.";return}
+ setCode(ME,n);$("co").value=$("cn").value=$("cn2").value="";$("chg").hidden=true;$("lmsg").textContent="Code d’accès modifié."};
+$("outb").onclick=function(){location.reload()};
+try{$("gc").focus()}catch(e){}
+})();
+</script>
+</body>
+</html>
